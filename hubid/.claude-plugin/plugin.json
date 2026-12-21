@@ -1,0 +1,15 @@
+{
+  "name": "hubid",
+  "author": {
+    "name": "Duy Chu"
+  },
+  "description": "Microsoft Teams channel for Claude Code — relays Teams DMs and group chats to your local Claude Code session(s) via the ACME AI platform. One bot can route different Teams groups to different sessions (TEAMS_INSTANCE + /agent proxy[<key>]). The hub signs who sent each turn and the plugin verifies it (hubid). Configure with /hubid:configure; debug with /hubid:status.",
+  "version": "0.2.0",
+  "keywords": [
+    "teams",
+    "hubid",
+    "messaging",
+    "channel",
+    "mcp"
+  ]
+}

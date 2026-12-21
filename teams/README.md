@@ -164,3 +164,22 @@ hints when a group isn't reaching the session or a same-instance session bumped 
   `TEAMS_INSTANCE` ↔ `/agent proxy[<key>]` pairing) is the source of truth.
 - No per-session credentials. `SERVER_URL` / `API_KEY` are shared per user;
   sessions are distinguished only by instance, not by separate keys.
+
+## Signed sender identity (hubid)
+
+The hub signs each turn it forwards (meta `hubid`, Ed25519; hub side
+`src/backend/proxy/hubid.py`, key `HUBID_SIGNING_KEY`). Put the matching public
+key(s) in `~/.claude/channels/teams/.env`:
+
+    HUBID_PUBLIC_KEYS=k1:<base64 raw 32-byte public key>[,k2:<key>]
+
+The plugin verifies signature, session (`TEAMS_INSTANCE`), turn id, a 120 s time
+window, nonce (no replay) and the body hash. Only then does the `<channel>` tag get
+`verified="1"`, `verified_sender` (the sender's name) and `verified_hub_user` (the
+hub user id); otherwise `hubid_status` says why (`missing`, `bad_signature`,
+`expired`, `replay`, …). Any `hubid*` / `verified*` meta the turn itself carried is
+dropped. No key configured: nothing is verified and the tag is as before. The hub
+never signs a turn relayed for someone else (another bot, an assistant), so those
+arrive unverified. A resent turn or one older than 120 s also arrives unverified.
+Rotation: add the new key next to the old one, switch the hub, then drop the old one.
+Test: `bun test hubid.test.ts`.

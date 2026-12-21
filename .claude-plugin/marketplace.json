@@ -15,9 +15,19 @@
         "name": "Duy Chu"
       },
       "source": "./teams",
-      "description": "Microsoft Teams channel for Claude Code. Configure with /teams:configure.",
-      "version": "0.1.3",
+      "description": "Former name of hubid, kept so sessions launched with plugin:teams@js-skills keep working. New installs: hubid.",
+      "version": "0.1.5",
       "keywords": ["teams", "messaging", "channel", "mcp"]
+    },
+    {
+      "name": "hubid",
+      "author": {
+        "name": "Duy Chu"
+      },
+      "source": "./hubid",
+      "description": "Microsoft Teams channel for Claude Code, with the hub's signed sender identity. Configure with /hubid:configure.",
+      "version": "0.2.0",
+      "keywords": ["teams", "hubid", "messaging", "channel", "mcp"]
     }
   ]
 }
